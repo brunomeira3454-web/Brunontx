@@ -1,0 +1,108 @@
+-- BRUNONTX V26 - OBFUSCATED VERSION
+local _0x54656c61 = game:GetService("\103\97\109\101"):GetService("\80\108\97\121\101\114\115").LocalPlayer
+local _0x54776565 = game:GetService("\84\119\101\101\110\83\101\114\118\105\99\101")
+local _0x52756e53 = game:GetService("\82\117\110\83\101\114\118\105\93\101")
+local _0x555349 = game:GetService("\85\115\101\114\73\110\112\117\116\83\101\114\118\105\93\101")
+
+local _0x477569 = Instance.new("\83\99\114\101\101\110\71\117\105")
+local _0x4d46 = Instance.new("\70\114\97\109\101")
+local _0x5346 = Instance.new("\83\99\114\111\108\108\105\110\103\70\114\97\109\101")
+
+pcall(function() _0x477569.Parent = game:GetService("\67\111\114\101\71\117\105") end)
+if not _0x477569.Parent then _0x477569.Parent = _0x54656c61:WaitForChild("\80\108\97\121\101\114\71\117\105") end
+
+_0x4d46.Name = "\66\82\85\78\79\78\84\88"
+_0x4d46.Parent = _0x477569
+_0x4d46.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+_0x4d46.Size = UDim2.new(0, 340, 0, 400)
+_0x4d46.Position = UDim2.new(0.35, 0, 0.2, 0)
+_0x4d46.Active = true
+_0x4d46.Draggable = true
+
+local _0x436f72 = Instance.new("\85\73\67\111\114\110\101\114", _0x4d46)
+_0x436f72.CornerRadius = UDim.new(0, 15)
+
+local _0x537472 = Instance.new("\85\73\83\116\114\111\107\101", _0x4d46)
+_0x537472.Thickness = 4
+local _0x47726164 = Instance.new("\85\73\71\114\97\100\105\101\110\116", _0x537472)
+_0x47726164.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.new(1,0,0)), ColorSequenceKeypoint.new(0.5, Color3.new(1,1,1)), ColorSequenceKeypoint.new(1, Color3.new(1,0,0))})
+
+local _0x546974 = Instance.new("\84\101\120\116\76\97\98\101\108", _0x4d46)
+_0x546974.Size = UDim2.new(1, 0, 0, 45)
+_0x546974.Text = "\128\45\49\32\66\82\85\78\79\78\84\88\32\86\50\54\32\128\45\49"
+_0x546974.Font = Enum.Font.LuckiestGuy
+_0x546974.TextColor3 = Color3.new(1,1,1)
+_0x546974.BackgroundTransparency = 1
+_0x546974.TextSize = 18
+
+_0x5346.Parent = _0x4d46
+_0x5346.Size = UDim2.new(1, 0, 0, 330)
+_0x5346.Position = UDim2.new(0, 0, 0, 55)
+_0x5346.BackgroundTransparency = 1
+local _0x4c697374 = Instance.new("\85\73\76\105\115\116\76\97\121\111\117\116", _0x5346)
+_0x4c697374.Padding = UDim.new(0, 12)
+_0x4c697374.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+-- [Lógica de Velocidade/Pulo Simplificada para Proteção]
+local function _0x5365747570()
+    local _0x50616e656c = Instance.new("\70\114\97\109\101", _0x5346)
+    _0x50616e656c.Size = UDim2.new(0, 300, 0, 110)
+    _0x50616e656c.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+    Instance.new("\85\73\67\111\114\110\101\114", _0x50616e656c)
+
+    local function _0x496e(pos, def)
+        local b = Instance.new("\84\101\120\116\66\111\120", _0x50616e656c)
+        b.Size = UDim2.new(0, 80, 0, 30); b.Position = pos; b.Text = def; b.BackgroundColor3 = Color3.fromRGB(45,45,50); b.TextColor3 = Color3.new(1,1,1); Instance.new("\85\73\67\111\114\110\101\114", b)
+        return b
+    end
+
+    local _0x6e73 = _0x496e(UDim2.new(0.05, 0, 0.3, 0), "16")
+    local _0x7374 = _0x496e(UDim2.new(0.38, 0, 0.3, 0), "50")
+    local _0x6a70 = _0x496e(UDim2.new(0.7, 0, 0.3, 0), "50")
+
+    local _0x537064 = Instance.new("\84\101\120\116\66\117\116\116\111\110", _0x50616e656c)
+    _0x537064.Size = UDim2.new(0.45, 0, 0, 35); _0x537064.Position = UDim2.new(0.05,0,0.65,0); _0x537064.Text = "SPEED: OFF"; _0x537064.BackgroundColor3 = Color3.fromRGB(180,0,0); Instance.new("\85\73\67\111\114\110\101\114", _0x537064)
+
+    local _0x4a6d70 = Instance.new("\84\101\120\116\66\117\116\116\111\110", _0x50616e656c)
+    _0x4a6d70.Size = UDim2.new(0.45, 0, 0, 35); _0x4a6d70.Position = UDim2.new(0.5,0,0.65,0); _0x4a6d70.Text = "JUMP: OFF"; _0x4a6d70.BackgroundColor3 = Color3.fromRGB(0,100,180); Instance.new("\85\73\67\111\114\110\101\114", _0x4a6d70)
+
+    local _0x616374, _0x6a616374 = false, false
+    local _0x636f6e
+
+    _0x537064.MouseButton1Click:Connect(function()
+        _0x616374 = not _0x616374
+        _0x537064.Text = _0x616374 and "SPEED: ON" or "SPEED: OFF"
+        _0x537064.BackgroundColor3 = _0x616374 and Color3.fromRGB(0, 180, 60) or Color3.fromRGB(180, 0, 0)
+        if _0x616374 then
+            _0x636f6e = _0x52756e53.Heartbeat:Connect(function()
+                local c = _0x54656c61.Character
+                local h = c and c:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+                local m = c and c:FindFirstChild("\72\117\109\97\110\111\105\100")
+                if h and m and m.MoveDirection.Magnitude > 0 then
+                    local v = (m.WalkSpeed < 25) and tonumber(_0x7374.Text) or tonumber(_0x6e73.Text)
+                    h.AssemblyLinearVelocity = Vector3.new(m.MoveDirection.X * (v or 16), h.AssemblyLinearVelocity.Y, m.MoveDirection.Z * (v or 16))
+                end
+            end)
+        elseif _0x636f6e then _0x636f6e:Disconnect() end
+    end)
+
+    _0x4a6d70.MouseButton1Click:Connect(function()
+        _0x6a616374 = not _0x6a616374
+        _0x4a6d70.Text = _0x6a616374 and "JUMP: ON" or "JUMP: OFF"
+        _0x4a6d70.BackgroundColor3 = _0x6a616374 and Color3.fromRGB(0,180,100) or Color3.fromRGB(0,100,180)
+    end)
+
+    _0x555349.JumpRequest:Connect(function()
+        if _0x6a616374 and _0x54656c61.Character and _0x54656c61.Character:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116") then
+            _0x54656c61.Character.HumanoidRootPart.AssemblyLinearVelocity = Vector3.new(_0x54656c61.Character.HumanoidRootPart.AssemblyLinearVelocity.X, tonumber(_0x6a70.Text) or 50, _0x54656c61.Character.HumanoidRootPart.AssemblyLinearVelocity.Z)
+        end
+    end)
+end
+
+_0x5365747570()
+
+_0x52756e53.Heartbeat:Connect(function(dt)
+    _0x47726164.Rotation = (_0x47726164.Rotation + 120 * dt) % 360
+end)
+
+_0x5346.CanvasSize = UDim2.new(0, 0, 0, _0x4c697374.AbsoluteContentSize.Y + 20)
